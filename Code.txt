@@ -1,0 +1,210 @@
+-- Create Domain Table
+CREATE TABLE Domain (
+    DomainID INT PRIMARY KEY,
+    DomainUserID INT NOT NULL,
+    DomainName VARCHAR(50) NOT NULL,
+    DomainType VARCHAR(20),
+    DomainDescription VARCHAR(100)
+);
+
+-- Insert Data into Domain Table
+INSERT INTO Domain (DomainID, DomainUserID, DomainName, DomainType, DomainDescription) 
+VALUES 
+(1, 101, 'mailcom.com', 'Corporate', 'Primary domain for Mail Com'),
+(2, 102, 'inbox.mailcom.com', 'Corporate', 'Subdomain for Inbox'),
+(3, 103, 'support.mailcom.com', 'Support', 'Domain for support services'),
+(4, 104, 'mailbox.mailcom.com', 'Corporate', 'Mailbox service domain'),
+(5, 105, 'marketing.mailcom.com', 'Marketing', 'Marketing campaigns'),
+(6, 106, 'feedback.mailcom.com', 'Feedback', 'Feedback domain'),
+(7, 107, 'sales.mailcom.com', 'Sales', 'Domain for sales communication'),
+(8, 108, 'admin.mailcom.com', 'Admin', 'Administrative domain'),
+(9, 109, 'notifications.mailcom.com', 'Notification', 'Notifications domain'),
+(10, 110, 'promotions.mailcom.com', 'Promotions', 'Promotions and offers');
+
+-- Select Data to View Domain Table
+SELECT * FROM Domain;
+
+-- Create Server Table
+CREATE TABLE [Server] (
+    ServerID INT PRIMARY KEY,
+    ServerDomainID INT,
+    ServerName VARCHAR(50) NOT NULL,
+    ServerType VARCHAR(20),
+    ServerAddress VARCHAR(100),
+    ServerDescription VARCHAR(100),
+    FOREIGN KEY (ServerDomainID) REFERENCES Domain(DomainID)
+);
+
+-- Insert Data into Server Table
+INSERT INTO [Server] (ServerID, ServerDomainID, ServerName, ServerType, ServerAddress, ServerDescription) 
+VALUES
+(1, 1, 'PrimaryServer', 'Windows', '192.168.1.1', 'Main Server'),
+(2, 2, 'InboxServer', 'Windows', '192.168.1.2', 'Dedicated to Inbox'),
+(3, 3, 'SupportServer', 'Windows', '192.168.1.3', 'Handles support tickets'),
+(4, 4, 'MailboxServer', 'Windows', '192.168.1.4', 'Manages user mailboxes'),
+(5, 5, 'MarketingServer', 'Windows', '192.168.1.5', 'Handles marketing emails'),
+(6, 6, 'FeedbackServer', 'Windows', '192.168.1.6', 'Manages feedbacks'),
+(7, 7, 'SalesServer', 'Windows', '192.168.1.7', 'Handles sales queries'),
+(8, 8, 'AdminServer', 'Windows', '192.168.1.8', 'Administrative tasks server'),
+(9, 9, 'NotificationServer', 'Windows', '192.168.1.9', 'Sends notifications'),
+(10, 10, 'PromotionsServer', 'Windows', '192.168.1.10', 'Handles promotional emails');
+
+-- Select Data to View Server Table
+SELECT * FROM [Server];
+
+-- Create User Table
+CREATE TABLE [User] (
+    UserID INT PRIMARY KEY,
+    Name VARCHAR(50) NOT NULL,
+    UserName VARCHAR(50) NOT NULL UNIQUE,
+    PhoneNo VARCHAR(15),
+    Gender CHAR(1),
+    BirthDate DATE
+);
+
+-- Insert Data into User Table
+INSERT INTO [User] (UserID, Name, UserName, PhoneNo, Gender, BirthDate) 
+VALUES
+(1, 'Hasini Nisansala', 'hasini@mailcom.com', '+94123456789', 'F', '1990-01-15'),
+(2, 'Imalsha Nethmini', 'imalsha@mailcom.com', '+94123456788', 'F', '1992-03-22'),
+(3, 'Sawbagya Peris', 'sawbagya@mailcom.com', '+94123456787', 'F', '1988-11-30'),
+(4, 'Malsha Lakshani', 'malsha@mailcom.com', '+94123456786', 'F', '1995-07-04'),
+(5, 'Chathuni Dileka', 'chathuni@mailcom.com', '+94123456785', 'F', '1986-02-19'),
+(6, 'Asanka Madushan', 'asanka@mailcom.com', '+94123456784', 'M', '1994-05-28'),
+(7, 'Pasan Sanjula', 'pasan@mailcom.com', '+94123456783', 'M', '1987-10-10'),
+(8, 'Yomal Kavish', 'yomal@mailcom.com', '+94123456782', 'M', '1993-12-12'),
+(9, 'Koshitha Gimshan', 'koshitha@mailcom.com', '+94123456781', 'M', '1990-09-05'),
+(10, 'Irusha Nimod', 'irusha@mailcom.com', '+94123456780', 'M', '1991-08-18');
+
+-- Select Data to View User Table
+SELECT * FROM [User];
+
+-- Create Mailbox Table
+CREATE TABLE Mailbox (
+    MailboxID INT PRIMARY KEY,
+    MailboxUserID INT,
+    Name VARCHAR(50),
+    MailboxType VARCHAR(20),
+    MailboxDescription VARCHAR(100),
+    FOREIGN KEY (MailboxUserID) REFERENCES [User](UserID)
+);
+
+-- Insert Data into Mailbox Table
+INSERT INTO Mailbox (MailboxID, MailboxUserID, Name, MailboxType, MailboxDescription) 
+VALUES
+(1, 1, 'Hasini\'s Mailbox', 'Personal', 'Primary mailbox of Hasini Nisansala'),
+(2, 2, 'Imalsha\'s Mailbox', 'Business', 'Business mailbox of Imalsha Nethmini'),
+(3, 3, 'Sawbagya\'s Mailbox', 'Support', 'Support mailbox for Sawbagya Peris'),
+(4, 4, 'Malsha\'s Mailbox', 'Marketing', 'Marketing mailbox for Malsha Lakshani'),
+(5, 5, 'Chathuni\'s Mailbox', 'Personal', 'Personal mailbox for Chathuni Dileka'),
+(6, 6, 'Asanka\'s Mailbox', 'Feedback', 'Feedback mailbox for Asanka Madushan'),
+(7, 7, 'Pasan\'s Mailbox', 'Sales', 'Sales mailbox for Pasan Sanjula'),
+(8, 8, 'Yomal\'s Mailbox', 'Admin', 'Admin mailbox for Yomal Kavish'),
+(9, 9, 'Koshitha\'s Mailbox', 'Notification', 'Notification mailbox for Koshitha Gimshan'),
+(10, 10, 'Irusha\'s Mailbox', 'Promotions', 'Promotions mailbox for Irusha Nimod');
+
+-- Select Data to View Mailbox Table
+SELECT * FROM Mailbox;
+
+-- Create Subject Table
+CREATE TABLE Subject (
+    SubjectID INT PRIMARY KEY,
+    SubjectName VARCHAR(100),
+    SubjectType VARCHAR(20),
+    SubjectDescription VARCHAR(100)
+);
+
+-- Insert Data into Subject Table
+INSERT INTO Subject (SubjectID, SubjectName, SubjectType, SubjectDescription)
+VALUES
+(1, 'Meeting Reminder', 'Notification', 'Reminder for upcoming meeting'),
+(2, 'Project Update', 'Business', 'Updates on project progress'),
+(3, 'System Maintenance', 'Technical', 'Information about system maintenance'),
+(4, 'New Marketing Strategy', 'Marketing', 'Marketing strategy details'),
+(5, 'Feedback Request', 'Feedback', 'Request for feedback'),
+(6, 'Sales Offer', 'Sales', 'Special sales offer'),
+(7, 'Account Verification', 'Security', 'Account verification request'),
+(8, 'Monthly Newsletter', 'Newsletter', 'October newsletter'),
+(9, 'Promotion Alert', 'Promotion', 'Alert for a new promotion'),
+(10, 'Security Alert', 'Security', 'Alert regarding a security issue');
+
+-- Select Data to View Subject Table
+SELECT * FROM Subject;
+
+-- Create Message Table
+CREATE TABLE Message (
+    MessageID INT PRIMARY KEY,
+    MessageType VARCHAR(20),
+    MessageContent VARCHAR(MAX),
+    MessageDescription VARCHAR(100)
+);
+
+-- Insert Data into Message Table
+INSERT INTO Message (MessageID, MessageType, MessageContent, MessageDescription)
+VALUES
+(1, 'Text', 'Reminder for the meeting scheduled on Friday.', 'Meeting reminder message'),
+(2, 'Text', 'Latest updates on the project status.', 'Project update message'),
+(3, 'Text', 'Scheduled maintenance on Saturday.', 'System maintenance message'),
+(4, 'Text', 'Details about the new strategy.', 'Marketing strategy message'),
+(5, 'Text', 'Request for feedback on the latest product.', 'Feedback request message'),
+(6, 'Text', 'Special offer on our products.', 'Sales offer message'),
+(7, 'Text', 'Please verify your account.', 'Account verification message'),
+(8, 'Text', 'Newsletter for the month of October.', 'October newsletter'),
+(9, 'Text', 'You have received a new promotion.', 'Promotion alert message'),
+(10, 'Text', 'Alert regarding a login attempt.', 'Security alert message');
+
+-- Select Data to View Message Table
+SELECT * FROM Message;
+
+
+-- Create Updated Email Table
+CREATE TABLE Email (
+    EmailID INT PRIMARY KEY,
+    Status VARCHAR(20),
+    SentDate DATETIME,
+    ReceivedDate DATETIME,
+    SenderUserID INT,
+    ReceiverUserID INT,
+    SubjectID INT,
+    MessageID INT,
+    FOREIGN KEY (SenderUserID) REFERENCES [User](UserID),
+    FOREIGN KEY (ReceiverUserID) REFERENCES [User](UserID),
+    FOREIGN KEY (SubjectID) REFERENCES Subject(SubjectID),
+    FOREIGN KEY (MessageID) REFERENCES Message(MessageID)
+);
+
+-- Insert Data into Email Table
+INSERT INTO Email (EmailID, Status, SentDate, ReceivedDate, SenderUserID, ReceiverUserID, SubjectID, MessageID) 
+VALUES
+(1, 'Sent', '2024-10-18 10:00:00', '2024-10-18 10:05:00', 1, 2, 1, 1),
+(2, 'Delivered', '2024-10-18 11:00:00', '2024-10-18 11:05:00', 2, 3, 2, 2),
+(3, 'Sent', '2024-10-18 12:00:00', '2024-10-18 12:05:00', 3, 4, 3, 3),
+(4, 'Delivered', '2024-10-18 13:00:00', '2024-10-18 13:05:00', 4, 5, 4, 4),
+(5, 'Sent', '2024-10-18 14:00:00', '2024-10-18 14:05:00', 5, 6, 5, 5),
+(6, 'Delivered', '2024-10-18 15:00:00', '2024-10-18 15:05:00', 6, 7, 6, 6),
+(7, 'Sent', '2024-10-18 16:00:00', '2024-10-18 16:05:00', 7, 8, 7, 7),
+(8, 'Delivered', '2024-10-18 17:00:00', '2024-10-18 17:05:00', 8, 9, 8, 8),
+(9, 'Sent', '2024-10-18 18:00:00', '2024-10-18 18:05:00', 9, 10, 9, 9),
+(10, 'Delivered', '2024-10-18 19:00:00', '2024-10-18 19:05:00', 10, 1, 10, 10);
+
+-- Select Data to View Updated Email Table
+SELECT * FROM Email;
+
+
+                  
+-- Update Koshitha Gimshan's Record
+UPDATE [User]
+SET 
+    Name = 'Koshitha Gimshan',        
+    UserName = 'koshitha_updated@mailcom.com',  
+    PhoneNo = '+94123456790',         
+    Gender = 'M',                      
+    BirthDate = '1990-09-05'          
+WHERE 
+    UserID = 9;                       
+
+
+-- View All Tables in the Database
+SELECT TABLE_NAME 
+FROM INFORMATION_SCHEMA.TABLES 
+WHERE TABLE_TYPE = 'BASE TABLE';
